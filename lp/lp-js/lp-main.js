@@ -89,13 +89,16 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
-// Hide floating CTA on scroll down (SP), show on scroll up
+// SP floating CTA: hide only while hero fills much of the screen,
+// show earlier once the hero has been scrolled partway
 (function () {
   const mq = window.matchMedia('(max-width: 768px)');
+  const hero = document.querySelector('.hero--composed');
   let lastY = window.scrollY || 0;
   let ticking = false;
+  let heroBlocking = true;
+  let wasBlocking = true;
   const THRESHOLD = 8;
-  const SHOW_TOP = 40;
 
   function setHidden(hidden) {
     if (!mq.matches || document.body.classList.contains('menu-open')) {
@@ -105,11 +108,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     floatingCta?.classList.toggle('is-hidden', hidden);
   }
 
-  function onScroll() {
+  function update() {
     const y = window.scrollY || 0;
     const delta = y - lastY;
 
-    if (y <= SHOW_TOP) {
+    if (heroBlocking) {
+      setHidden(true);
+    } else if (wasBlocking && !heroBlocking) {
+      // Just cleared the hero zone → show CTA immediately
       setHidden(false);
     } else if (delta > THRESHOLD) {
       setHidden(true);
@@ -117,16 +123,37 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       setHidden(false);
     }
 
+    wasBlocking = heroBlocking;
     lastY = y;
     ticking = false;
   }
 
+  if (hero && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([entry]) => {
+      // Hide CTA only while ~80%+ of the hero is still on screen
+      heroBlocking = entry.isIntersecting && entry.intersectionRatio >= 0.8;
+      update();
+    }, {
+      root: null,
+      threshold: [0, 0.2, 0.4, 0.6, 0.8, 0.9, 1]
+    });
+    io.observe(hero);
+  }
+
   window.addEventListener('scroll', () => {
     if (!ticking) {
-      window.requestAnimationFrame(onScroll);
+      window.requestAnimationFrame(update);
       ticking = true;
     }
   }, { passive: true });
 
-  mq.addEventListener?.('change', () => setHidden(false));
+  mq.addEventListener?.('change', () => {
+    if (!mq.matches) {
+      setHidden(false);
+      return;
+    }
+    update();
+  });
+
+  update();
 })();
