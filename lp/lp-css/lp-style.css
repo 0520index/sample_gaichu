@@ -90,7 +90,7 @@ body.menu-open .floating-cta {
 
 .floating-cta-bottom {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1.2fr 1fr 1fr;
     gap: 6px;
 }
 
@@ -147,7 +147,22 @@ body.menu-open .floating-cta {
     font-weight: 900;
 }
 
+.floating-cta-bottom .btn-tel .floating-cta-icon {
+    width: 34px;
+    height: 34px;
+}
+
+.floating-cta-bottom .btn-tel .floating-cta-label small {
+    font-size: 10px;
+}
+
+.floating-cta-bottom .btn-tel .floating-cta-label strong {
+    font-size: clamp(14px, 3.8vw, 16px);
+}
+
 .floating-cta-bottom .btn-tel {
+    padding: 10px 6px;
+    gap: 5px;
     background: linear-gradient(160deg, #e84a4f 0%, var(--red) 45%, var(--dark-red) 100%);
     border: 2px solid #ffd0d2;
 }
@@ -907,15 +922,15 @@ body.menu-open .floating-cta {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     width: 100%;
-    max-width: 340px;
+    max-width: 380px;
     margin: 0 auto;
-    padding: 8px 14px;
+    padding: 12px 16px;
     color: #fff;
     background: linear-gradient(180deg, #ff4d52 0%, var(--red) 55%, var(--dark-red) 100%);
     border: 2px solid #fff;
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: 0 3px 0 #7a0c10;
     animation: ad-band-pulse 2.2s ease-in-out infinite;
     transition: transform .15s ease, box-shadow .15s ease;
@@ -932,11 +947,16 @@ body.menu-open .floating-cta {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: #fff;
     color: var(--red);
+}
+
+.ad-band-tel-icon svg {
+    width: 22px;
+    height: 22px;
 }
 
 .ad-band-tel-body {
@@ -947,13 +967,13 @@ body.menu-open .floating-cta {
 }
 
 .ad-band-tel-body small {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     color: #ffe8e9;
 }
 
 .ad-band-tel-body strong {
-    font-size: clamp(18px, 5vw, 22px);
+    font-size: clamp(20px, 5.6vw, 26px);
     font-weight: 900;
     letter-spacing: .02em;
     text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
@@ -1555,27 +1575,6 @@ body.menu-open .floating-cta {
 
     .floating-cta {
         display: block;
-    }
-
-    /* ヒーローをヘッダーに重ねつつ、半分分だけ下げる */
-    .site-header {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border-bottom-color: rgba(0, 165, 241, 0.45);
-    }
-
-    .lp-stage {
-        padding-top: 26px;
-        /* ヘッダー高さの約半分 */
-    }
-
-    .hero-title {
-        top: 5.2%;
     }
 
     .site-footer {
