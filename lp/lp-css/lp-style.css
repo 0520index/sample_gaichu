@@ -431,10 +431,10 @@ body.menu-open .floating-cta {
     display: block;
 }
 
-/* ===== HERO (HTML text over B-hero) ===== */
+/* ===== HERO (HTML text over lp-hero.webp) ===== */
 
 .hero--composed {
-    background: #00a0e9;
+    background: #1aa0e8;
 }
 
 .hero-frame {
@@ -476,20 +476,20 @@ body.menu-open .floating-cta {
     border: 0;
 }
 
-/* --- メイン見出し（上部イエロー帯 mid≈11.8%） --- */
+/* --- メイン見出し（上部ブルー帯） --- */
 
 .hero-title {
     position: absolute;
-    left: 3%;
-    right: 3%;
-    top: 5.8%;
+    left: 1.5%;
+    right: 1.5%;
+    top: 7.2%;
     margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.06em;
+    gap: 0.02em;
     text-align: center;
-    transform: rotate(-5deg);
+    transform: rotate(-4deg);
     font-family: "Noto Sans JP", var(--display);
     font-weight: 900;
 }
@@ -498,123 +498,94 @@ body.menu-open .floating-cta {
 .hero-title-line2 {
     display: block;
     color: #062a56;
-    letter-spacing: 0.04em;
-    line-height: 1.08;
-    -webkit-text-stroke: 0.015em #fff;
+    letter-spacing: 0.02em;
+    line-height: 1.02;
+    -webkit-text-stroke: 0.02em #fff;
     paint-order: stroke fill;
     text-shadow:
-        -0.03em -0.03em 0 #fff,
-        0.03em -0.03em 0 #fff,
-        -0.03em 0.03em 0 #fff,
-        0.03em 0.03em 0 #fff,
-        0 0.05em 0 rgba(0, 63, 125, 0.35);
+        -0.035em -0.035em 0 #fff,
+        0.035em -0.035em 0 #fff,
+        -0.035em 0.035em 0 #fff,
+        0.035em 0.035em 0 #fff,
+        0 0.07em 0 rgba(0, 63, 125, 0.38);
 }
 
 .hero-title-line1 {
-    font-size: 8cqw;
+    font-size: 10.4cqw;
+    letter-spacing: 0.01em;
 }
 
 .hero-title-line2 {
-    font-size: 8.6cqw;
+    font-size: 12cqw;
+    letter-spacing: 0.01em;
 }
 
 .hero-title-line2 em {
     color: var(--red);
-    font-size: 1.18em;
-    letter-spacing: 0.02em;
-    -webkit-text-stroke: 0.015em #fff;
+    font-size: 1.28em;
+    letter-spacing: 0.01em;
+    -webkit-text-stroke: 0.02em #fff;
     paint-order: stroke fill;
     text-shadow:
-        -0.03em -0.03em 0 #fff,
-        0.03em -0.03em 0 #fff,
-        -0.03em 0.03em 0 #fff,
-        0.03em 0.03em 0 #fff,
-        0 0.05em 0 rgba(120, 0, 20, 0.3);
+        -0.035em -0.035em 0 #fff,
+        0.035em -0.035em 0 #fff,
+        -0.035em 0.035em 0 #fff,
+        0.035em 0.035em 0 #fff,
+        0 0.08em 0 rgba(120, 0, 20, 0.35);
 }
 
-/* --- 無料バッジ（キャラ左上） --- */
+/* --- 無料バッジ（画像内吹き出し ≈30–45%） --- */
 
 .hero-bubble {
     position: absolute;
-    left: 4%;
-    top: 21.5%;
+    left: 10%;
+    top: 32.2%;
+    width: 36%;
+    height: 12%;
     margin: 0;
-    padding: 1.5% 3.4%;
-    max-width: 72%;
-    background: #ffe100;
-    border-radius: 8px;
-    box-shadow: 0 4px 0 rgba(6, 42, 86, 0.2);
-    transform: rotate(-3deg);
-    font-size: 4.8cqw;
+    padding: 0 1%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.02em;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    transform: rotate(-2deg);
+    font-size: 5cqw;
     font-weight: 900;
     color: #062a56;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
+    letter-spacing: 0.01em;
+    line-height: 1.08;
+    text-align: center;
     white-space: nowrap;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.hero-bubble span {
+    display: block;
+}
+
+.hero-bubble span:first-child {
+    font-size: 0.9em;
+    letter-spacing: 0.02em;
 }
 
 .hero-bubble em {
     color: var(--red);
-    margin-left: 0.12em;
+    font-size: 1.18em;
+    letter-spacing: 0.03em;
 }
 
-/* --- 自社施工キャッチ（床面〜イエロー帯の直前） --- */
-
-.hero-catch {
-    position: absolute;
-    left: 10%;
-    right: 10%;
-    top: 69%;
-    margin: 0;
-    padding: 1.8% 2.8% 2%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25em;
-    text-align: center;
-    transform: rotate(-3deg);
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(6, 42, 86, 0.16);
-}
-
-.hero-catch-main {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2em;
-    font-family: var(--display);
-    font-weight: 900;
-    font-size: 4.8cqw;
-    color: #062a56;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
-}
-
-.hero-catch-main em {
-    display: inline-block;
-    color: #fff;
-    background: var(--red);
-    border-radius: 6px;
-    padding: 0.12em 0.28em 0.08em;
-    font-size: 1em;
-    letter-spacing: 0.06em;
-}
-
-.hero-catch-sub {
-    font-size: 3.5cqw;
-    font-weight: 900;
-    color: #062a56;
-    letter-spacing: 0.02em;
-    line-height: 1.25;
-}
-
-/* --- 料金（下部イエロー帯 mid≈83.3%） --- */
+/* --- 料金（イエロー帯 mid≈76%） --- */
 
 .hero-price {
     position: absolute;
     left: 4%;
     right: 3%;
-    top: 78.5%;
+    top: 71.5%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -626,12 +597,12 @@ body.menu-open .floating-cta {
     flex: 0 0 auto;
     display: grid;
     place-items: center;
-    width: 6.6cqw;
-    height: 20.5cqw;
+    width: 6.4cqw;
+    height: 16cqw;
     padding: 0.3em 0;
     background: #062a56;
     color: #fff;
-    font-size: 3.5cqw;
+    font-size: 2.6cqw;
     font-weight: 900;
     letter-spacing: 0.12em;
     writing-mode: vertical-rl;
@@ -646,7 +617,7 @@ body.menu-open .floating-cta {
     display: flex;
     align-items: baseline;
     font-family: "Dela Gothic One", var(--display);
-    font-size: 14.5cqw;
+    font-size: 14cqw;
     color: var(--red);
     letter-spacing: -0.02em;
     line-height: 0.9;
@@ -668,16 +639,17 @@ body.menu-open .floating-cta {
     color: var(--red);
 }
 
-/* --- 下部バッジ（ブルー帯 94.9%〜） --- */
+/* --- 下部バッジ（画像の白枠+王冠 ≈86–95%） --- */
 
 .hero-badges {
     position: absolute;
     left: 3.5%;
     right: 3.5%;
-    top: 27%;
+    top: 86.6%;
+    height: 8%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5%;
+    gap: 5.5%;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -685,39 +657,43 @@ body.menu-open .floating-cta {
 
 .hero-badges li {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.18em;
-    min-height: 10.5cqw;
-    padding: 1.4% 1.2% 1.6%;
-    background: rgba(6, 42, 86, 0.62);
-    border-radius: 12px;
-    color: #fff;
+    min-height: 0;
+    padding: 3% 1.5% 1.5%;
+    background: transparent;
+    border-radius: 0;
+    color: #062a56;
     text-align: center;
-    backdrop-filter: blur(2px);
+    backdrop-filter: none;
 }
 
-.hero-badge-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffe100;
-    line-height: 0;
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
-}
-
-.hero-badge-icon svg {
-    width: 7.2cqw;
-    height: auto;
-    max-width: 38px;
+.hero-badge-text,
+.hero-badge-text-center {
+    font-weight: 900;
+    line-height: 1.12;
+    color: #062a56;
+    -webkit-text-stroke: 0.012em #fff;
+    paint-order: stroke fill;
+    text-shadow:
+        -0.02em -0.02em 0 #fff,
+        0.02em -0.02em 0 #fff,
+        -0.02em 0.02em 0 #fff,
+        0.02em 0.02em 0 #fff,
+        0 0.04em 0 rgba(0, 40, 90, 0.22);
 }
 
 .hero-badge-text {
-    font-size: 3.45cqw;
-    font-weight: 900;
-    line-height: 1.2;
+    font-size: 4.4cqw;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.hero-badge-text-center {
+    font-size: 3.8cqw;
     letter-spacing: 0.02em;
+    line-height: 1.15;
+    white-space: nowrap;
 }
 
 .visual-heading {
