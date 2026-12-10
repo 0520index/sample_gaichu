@@ -62,6 +62,8 @@ img {
 /* ===== FLOATING CTA BAR (SP) ===== */
 
 .floating-cta {
+    --floating-cta-pad: 8px;
+    --floating-cta-gap: 6px;
     position: fixed;
     bottom: 0;
     left: 0;
@@ -69,19 +71,14 @@ img {
     display: none;
     z-index: 900;
     transition: transform .28s ease, opacity .28s ease;
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0));
-    background: rgba(255, 255, 255, 0.92);
+    padding: var(--floating-cta-pad) var(--floating-cta-pad) calc(var(--floating-cta-pad) + env(safe-area-inset-bottom, 0));
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
     box-shadow: 0 -6px 24px rgba(15, 61, 122, 0.18);
     border-top: 3px solid var(--light-blue);
 }
 
-.floating-cta.is-hidden {
-    transform: translateY(110%);
-    opacity: 0;
-    pointer-events: none;
-}
-
+.floating-cta.is-hidden,
 body.menu-open .floating-cta {
     transform: translateY(110%);
     opacity: 0;
@@ -90,21 +87,22 @@ body.menu-open .floating-cta {
 
 .floating-cta-bottom {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
-    gap: 6px;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: var(--floating-cta-gap);
 }
 
 .floating-cta-bottom a {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 6px;
     min-width: 0;
-    padding: 8px 4px;
+    min-height: 58px;
+    padding: 10px 6px;
     color: #fff;
-    text-align: center;
-    line-height: 1.15;
+    text-align: left;
+    line-height: 1.1;
     border-radius: 10px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
@@ -119,18 +117,23 @@ body.menu-open .floating-cta {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.22);
     flex-shrink: 0;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
+.floating-cta-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
 .floating-cta-label {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 1px;
     min-width: 0;
 }
@@ -140,29 +143,33 @@ body.menu-open .floating-cta {
     font-weight: 700;
     letter-spacing: .02em;
     opacity: .9;
+    white-space: nowrap;
 }
 
 .floating-cta-label strong {
-    font-size: clamp(12px, 3.4vw, 14px);
+    font-size: clamp(12px, 3.5vw, 14px);
     font-weight: 900;
+    white-space: nowrap;
 }
 
 .floating-cta-bottom .btn-tel .floating-cta-icon {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
 }
 
-.floating-cta-bottom .btn-tel .floating-cta-label small {
-    font-size: 10px;
+.floating-cta-bottom .btn-tel .floating-cta-icon svg {
+    width: 17px;
+    height: 17px;
 }
 
 .floating-cta-bottom .btn-tel .floating-cta-label strong {
-    font-size: clamp(14px, 3.8vw, 16px);
+    font-size: clamp(14px, 4vw, 16px);
 }
 
 .floating-cta-bottom .btn-tel {
-    padding: 10px 6px;
-    gap: 5px;
+    min-height: 64px;
+    padding: 12px 8px;
+    gap: 8px;
     background: linear-gradient(160deg, #e84a4f 0%, var(--red) 45%, var(--dark-red) 100%);
     border: 2px solid #ffd0d2;
 }
@@ -175,6 +182,62 @@ body.menu-open .floating-cta {
 .floating-cta-bottom .btn-line {
     background: linear-gradient(160deg, #2de072 0%, #06c755 45%, #05a847 100%);
     border: 2px solid #9ff0bd;
+}
+
+/* 小さいスマホ：横並び維持しつつ、電話は押しやすい高さに */
+@media (max-width: 390px) {
+    .floating-cta {
+        --floating-cta-pad: 6px;
+        --floating-cta-gap: 4px;
+    }
+
+    .floating-cta-bottom {
+        grid-template-columns: 1.2fr 1fr 1fr;
+    }
+
+    .floating-cta-bottom a {
+        min-height: 52px;
+        padding: 8px 4px;
+        gap: 4px;
+        border-radius: 8px;
+    }
+
+    .floating-cta-bottom .btn-tel {
+        min-height: 58px;
+        padding: 10px 6px;
+    }
+
+    .floating-cta-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .floating-cta-bottom .btn-tel .floating-cta-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .floating-cta-icon svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .floating-cta-bottom .btn-tel .floating-cta-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .floating-cta-label small {
+        display: none;
+    }
+
+    .floating-cta-label strong {
+        font-size: 12px;
+    }
+
+    .floating-cta-bottom .btn-tel .floating-cta-label strong {
+        font-size: 14px;
+    }
 }
 
 /* ===== HEADER ===== */
@@ -1083,7 +1146,7 @@ body.menu-open .floating-cta {
     box-shadow: 0 2px 0 #c9a800;
 }
 
-.section-bridge p {
+.section-bridge h2 {
     margin: 0;
     font-family: var(--display);
     font-size: clamp(16px, 4.4vw, 20px);
@@ -1219,6 +1282,72 @@ body.menu-open .floating-cta {
 }
 
 /* .section-title の詳細スタイルは下部（害虫版）で定義 */
+
+/* ===== VOICES ===== */
+
+.voices {
+    background:
+        linear-gradient(180deg, #fff 0%, #f3f8fd 100%);
+    border-top: 4px solid var(--blue);
+}
+
+.voice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.voice-item {
+    margin: 0;
+    padding: 18px 16px 16px;
+    background: #fff;
+    border-left: 5px solid var(--red);
+    border-radius: 0 12px 12px 0;
+    box-shadow: 0 4px 14px rgba(6, 42, 84, 0.08);
+}
+
+.voice-item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.voice-item-title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--dark-blue);
+}
+
+.voice-item-rating {
+    flex-shrink: 0;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: #e6a800;
+    line-height: 1.2;
+}
+
+.voice-item-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.8;
+    color: #334155;
+}
+
+.voice-item-meta {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(0, 85, 165, 0.18);
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a7390;
+    text-align: right;
+}
 
 /* ===== FAQ ===== */
 
@@ -1553,8 +1682,13 @@ body.menu-open .floating-cta {
         display: block;
     }
 
+    /* 追従CTA分の余白（常時表示でも本文末尾が隠れない） */
+    body {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0));
+    }
+
     .site-footer {
-        padding-bottom: calc(96px + env(safe-area-inset-bottom, 0));
+        padding-bottom: 24px;
     }
 
     .contact-grid {
